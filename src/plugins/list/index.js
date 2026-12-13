@@ -1,6 +1,6 @@
 // @ts-check
-/** @import { ListData, ListItem } from '../../shared/blockDataTypes.js' */
-/** @import { BlockPluginDefinition, BlockCapabilities, ToolboxItemDefinition } from '../../plugin-kit/types' */
+/** @import { ListData, ListItem } from '@shelamkoff/rector-model/shared/blockDataTypes.js' */
+/** @import { BlockPluginDefinition, BlockCapabilities, ToolboxItemDefinition } from '@shelamkoff/rector-model/plugin-kit/types' */
 import { isRichTextEmpty } from '@shelamkoff/rector-model/shared/richTextEmpty.js'
 import { createItemSelectionSlice } from '../shared/itemSelectionSlice.js'
 import { definitionStyles } from '../shared/definitionStyles.js'
@@ -33,7 +33,7 @@ export function createListPlugin(config = {}) {
     })),
   ])
 
-  /** @type {import('../../plugin-kit/types').SelectionSliceCapability<ListData>} */
+  /** @type {import('@shelamkoff/rector-model/plugin-kit/types').SelectionSliceCapability<ListData>} */
   const selectionSlice=createItemSelectionSlice()
   /** @type {BlockCapabilities<ListData>} */
   const capabilities=Object.freeze({
@@ -54,7 +54,7 @@ export function createListPlugin(config = {}) {
         return {...target,items:[...target.items,...appended]}
       },
     })),
-    shortcuts:Object.freeze(/** @satisfies {import('../../plugin-kit/types').ShortcutCapability<ListData>} */ ({
+    shortcuts:Object.freeze(/** @satisfies {import('@shelamkoff/rector-model/plugin-kit/types').ShortcutCapability<ListData>} */ ({
       handle(input,data,context){
         const id=input.fieldKey.startsWith('item:')?input.fieldKey.slice(5):''
         const index=data.items.findIndex(item=>item.id===id)
